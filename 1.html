@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Lucrare seminar</title>
+    <style>
+        table, th, td {
+            border: 2px groove;
+            border-collapse: collapse;
+            padding: 5px;
+        }
+
+        .rosu {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Note studenti</h2>
+
+    <label><input type="radio" name="disciplina" value="Multimedia" checked> Multimedia</label>
+    <label><input type="radio" name="disciplina" value="Java"> Java</label>
+    <label><input type="radio" name="disciplina" value="POO"> POO</label>
+    <br /><br /><br />
+
+
+    <label>Nota: <input type="text" id="nota"></label>
+    <input type="button" id="adaugaBtn" value="Adauga">
+    <br /><br /><br />
+
+
+    <table id="tabel">
+        <tr>
+            <th>Disciplina</th>
+            <th>Nota</th>
+        </tr>
+    </table>
+
+    <script>
+        function adaugaInTabel(obj) {
+            const tabel = document.getElementById("tabel");
+            const rand = tabel.insertRow(-1);
+
+            const cell1 = rand.insertCell(0);
+            const cell2 = rand.insertCell(1);
+
+            cell1.textContent = obj.disciplina;
+            cell2.textContent = obj.nota;
+
+            if (obj.nota < 5) {
+                rand.classList.add("rosu");
+            }
+            rand.addEventListener("click", function () {
+                this.remove();
+            });
+        }
+
+        window.onload = function () {
+            adaugaInTabel({ disciplina: "Java", nota: 4 });
+
+        };
+
+   
+        document.getElementById("adaugaBtn").addEventListener("click", function () {
+            const nota =  parseFloat(document.getElementById("nota").value);
+            const disciplina= document.querySelector('input[name="disciplina"]:checked').value;
+
+            if (isNaN(nota)) {
+                alert("Introdu nota valida");
+                return;
+            }
+
+            adaugaInTabel({ disciplina: disciplina, nota: nota  });
+            document.getElementById("nota").value = "";
+
+        });
+    </script>
+
+</body>
+</html>
